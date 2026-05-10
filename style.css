@@ -1,0 +1,292 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial;
+}
+
+body{
+    background:#080808;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* Navbar */
+
+header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:25px 10%;
+
+    position:sticky;
+    top:0;
+
+    background:rgba(0,0,0,0.5);
+
+    backdrop-filter:blur(10px);
+
+    z-index:1000;
+}
+
+.logo{
+    color:#ff003c;
+    font-size:30px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin-left:25px;
+    transition:0.3s;
+}
+
+nav a:hover{
+    color:#ff003c;
+}
+
+/* Hero */
+
+.hero{
+    min-height:100vh;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:50px 10%;
+}
+
+.hero-content{
+    width:50%;
+}
+
+.hero-content h1{
+    font-size:70px;
+    line-height:1;
+
+    color:#ff003c;
+
+    margin-bottom:25px;
+}
+
+.hero-content p{
+    font-size:18px;
+    color:#ddd;
+
+    line-height:1.7;
+
+    margin-bottom:30px;
+}
+
+.hero-content button{
+    padding:15px 35px;
+
+    border:none;
+    border-radius:50px;
+
+    background:#ff003c;
+    color:white;
+
+    font-size:17px;
+    cursor:pointer;
+
+    transition:0.3s;
+}
+
+.hero-content button:hover{
+    transform:scale(1.05);
+
+    background:white;
+    color:black;
+}
+
+/* Image */
+
+.hero-image img{
+    width:450px;
+
+    filter:drop-shadow(0 0 30px #ff003c);
+
+    animation:float 3s ease-in-out infinite;
+}
+
+@keyframes float{
+
+    0%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-20px);
+    }
+
+    100%{
+        transform:translateY(0);
+    }
+}
+
+/* Powers */
+
+.powers{
+    padding:100px 10%;
+}
+
+.powers h2,
+.villains h2,
+.contact h2{
+    text-align:center;
+
+    font-size:50px;
+
+    margin-bottom:50px;
+
+    color:#ff003c;
+}
+
+.cards{
+    display:flex;
+    justify-content:center;
+    gap:30px;
+
+    flex-wrap:wrap;
+}
+
+.card{
+    width:280px;
+
+    background:rgba(255,255,255,0.05);
+
+    backdrop-filter:blur(10px);
+
+    border:1px solid rgba(255,255,255,0.1);
+
+    padding:30px;
+
+    border-radius:20px;
+
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+
+    border-color:#ff003c;
+
+    box-shadow:0 0 20px rgba(255,0,60,0.3);
+}
+
+.card h3{
+    margin-bottom:15px;
+
+    color:#ff003c;
+}
+
+/* Villains */
+
+.villains{
+    padding:100px 10%;
+}
+
+.villain-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+
+    gap:30px;
+}
+
+.villain-box{
+    background:#111;
+
+    padding:60px 20px;
+
+    border-radius:20px;
+
+    text-align:center;
+
+    transition:0.3s;
+
+    border:1px solid #222;
+}
+
+.villain-box:hover{
+    transform:scale(1.03);
+
+    border-color:#ff003c;
+
+    background:#161616;
+}
+
+/* Contact */
+
+.contact{
+    padding:100px 10%;
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+}
+
+.contact input{
+    width:400px;
+
+    padding:15px;
+
+    margin-bottom:20px;
+
+    border:none;
+    outline:none;
+
+    border-radius:10px;
+
+    background:#111;
+    color:white;
+}
+
+.contact button{
+    padding:15px 35px;
+
+    border:none;
+    border-radius:30px;
+
+    background:#ff003c;
+    color:white;
+
+    cursor:pointer;
+
+    transition:0.3s;
+}
+
+.contact button:hover{
+    background:white;
+    color:black;
+}
+
+/* Responsive */
+
+@media(max-width:900px){
+
+    .hero{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    .hero-content{
+        width:100%;
+        margin-bottom:50px;
+    }
+
+    .hero-content h1{
+        font-size:55px;
+    }
+
+    .hero-image img{
+        width:300px;
+    }
+
+    .contact input{
+        width:100%;
+    }
+}
+
