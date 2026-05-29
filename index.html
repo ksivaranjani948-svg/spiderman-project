@@ -1,121 +1,752 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Spider-Man — The Daily Bugle</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Bebas+Neue&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-    <title>Spider-Man UI</title>
+    :root {
+      --red: #e8212a;
+      --black: #0a0a0a;
+      --white: #ffffff;
+      --gray: #1a1a1a;
+    }
 
-    <link rel="stylesheet" href="style.css">
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--black);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 48px;
+      background: rgba(10,10,10,0.6);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 22px;
+      letter-spacing: 2px;
+      color: var(--white);
+      text-decoration: none;
+      border: 2px solid var(--white);
+      padding: 4px 12px;
+    }
+    .nav-logo span { color: var(--red); }
+
+    .nav-links {
+      display: flex;
+      gap: 40px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.6);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--red); }
+
+    .nav-icons { display: flex; gap: 20px; align-items: center; }
+    .nav-icon {
+      font-size: 18px;
+      cursor: pointer;
+      opacity: 0.7;
+      transition: opacity 0.2s;
+    }
+    .nav-icon:hover { opacity: 1; }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background: var(--black);
+    }
+
+    /* BIG RED CIRCLE */
+    .hero-circle {
+      position: absolute;
+      width: 580px; height: 580px;
+      border-radius: 50%;
+      background: var(--red);
+      left: 50%; top: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 1;
+    }
+
+    /* GIANT BG TEXT */
+    .hero-bg-text {
+      position: absolute;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(120px, 18vw, 220px);
+      color: var(--white);
+      letter-spacing: -4px;
+      white-space: nowrap;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 2;
+      pointer-events: none;
+      user-select: none;
+      line-height: 1;
+    }
+
+    /* SPIDERMAN IMAGE */
+    .hero-img {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      height: 92vh;
+      z-index: 3;
+      object-fit: contain;
+      filter: drop-shadow(0 0 60px rgba(232,33,42,0.3));
+      animation: heroFloat 5s ease-in-out infinite;
+    }
+    @keyframes heroFloat {
+      0%,100% { transform: translateX(-50%) translateY(0); }
+      50%      { transform: translateX(-50%) translateY(-14px); }
+    }
+
+    /* CAST NAMES LEFT */
+    .cast-left {
+      position: absolute;
+      left: 48px;
+      bottom: 120px;
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .cast-right {
+      position: absolute;
+      right: 48px;
+      bottom: 120px;
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+    }
+    .cast-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 22px;
+      letter-spacing: 2px;
+      color: var(--white);
+      opacity: 0.9;
+    }
+
+    /* GENRE PILLS */
+    .genre-pills {
+      position: absolute;
+      top: 100px;
+      left: 48px;
+      z-index: 4;
+      display: flex;
+      gap: 10px;
+    }
+    .pill {
+      border: 1.5px solid rgba(255,255,255,0.5);
+      border-radius: 999px;
+      padding: 6px 18px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.8);
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s, color 0.2s;
+    }
+    .pill:hover, .pill.active { background: var(--red); border-color: var(--red); color: white; }
+
+    /* BOTTOM LEFT TEXT */
+    .hero-bottom-left {
+      position: absolute;
+      bottom: 48px;
+      left: 48px;
+      z-index: 4;
+    }
+    .hero-tagline {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 6px;
+    }
+    .hero-subtitle {
+      font-size: 13px;
+      color: rgba(255,255,255,0.5);
+      max-width: 260px;
+      line-height: 1.6;
+    }
+
+    /* BOTTOM RIGHT */
+    .hero-bottom-right {
+      position: absolute;
+      bottom: 48px;
+      right: 48px;
+      z-index: 4;
+      display: flex;
+      gap: 12px;
+    }
+    .btn {
+      padding: 13px 28px;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-decoration: none;
+      border: none;
+      font-family: inherit;
+      transition: transform 0.2s, background 0.2s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-red   { background: var(--red); color: white; }
+    .btn-red:hover { background: #c4181f; }
+    .btn-outline { background: transparent; color: white; border: 1.5px solid rgba(255,255,255,0.4); }
+    .btn-outline:hover { border-color: white; }
+
+    /* ── TICKER ── */
+    .ticker {
+      background: var(--red);
+      padding: 12px 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .ticker-track {
+      display: inline-flex;
+      animation: ticker 18s linear infinite;
+    }
+    .ticker-item {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 16px;
+      letter-spacing: 3px;
+      padding: 0 32px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .ticker-item::after {
+      content: '✦';
+      font-size: 10px;
+      opacity: 0.7;
+    }
+    @keyframes ticker {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ── POWERS SECTION ── */
+    .powers-section {
+      padding: 100px 48px;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+    .section-eyebrow {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(48px, 7vw, 88px);
+      letter-spacing: -1px;
+      line-height: 1;
+      margin-bottom: 60px;
+    }
+    .section-title span { color: var(--red); }
+
+    .powers-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+    .power-card {
+      background: var(--gray);
+      padding: 40px 32px;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .power-card::before {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 100%; height: 3px;
+      background: var(--red);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s;
+    }
+    .power-card:hover { background: #222; }
+    .power-card:hover::before { transform: scaleX(1); }
+
+    .power-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 64px;
+      color: rgba(255,255,255,0.06);
+      line-height: 1;
+      margin-bottom: 16px;
+      transition: color 0.3s;
+    }
+    .power-card:hover .power-num { color: rgba(232,33,42,0.15); }
+    .power-icon { font-size: 32px; margin-bottom: 16px; }
+    .power-card h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 28px;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+    }
+    .power-card p {
+      font-size: 14px;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.7;
+    }
+
+    /* ── VILLAINS ── */
+    .villains-section {
+      padding: 80px 48px 100px;
+      background: #0d0d0d;
+    }
+    .villains-inner { max-width: 1300px; margin: 0 auto; }
+    .villains-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 48px;
+    }
+    .villains-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .villain-card {
+      position: relative;
+      aspect-ratio: 3/4;
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      background: var(--gray);
+    }
+    .villain-bg {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 80px;
+      transition: transform 0.4s;
+    }
+    .villain-card:hover .villain-bg { transform: scale(1.08); }
+    .villain-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, transparent 60%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 24px;
+    }
+    .villain-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 26px;
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+    }
+    .villain-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--red);
+      text-transform: uppercase;
+      letter-spacing: .1em;
+    }
+    .villain-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border: 2px solid transparent;
+      border-radius: 12px;
+      transition: border-color 0.3s;
+    }
+    .villain-card:hover::after { border-color: var(--red); }
+
+    /* VILLAIN BG COLORS */
+    .v1 { background: linear-gradient(135deg, #1a2a0a 0%, #0a0a0a 100%); }
+    .v2 { background: linear-gradient(135deg, #1a0a1a 0%, #0a0a0a 100%); }
+    .v3 { background: linear-gradient(135deg, #0a1a2a 0%, #0a0a0a 100%); }
+    .v4 { background: linear-gradient(135deg, #1a1a0a 0%, #0a0a0a 100%); }
+
+    /* ── SPIDER-VERSE CTA ── */
+    .cta-section {
+      position: relative;
+      padding: 120px 48px;
+      text-align: center;
+      overflow: hidden;
+      background: var(--black);
+    }
+    .cta-bg-text {
+      position: absolute;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(80px, 14vw, 180px);
+      color: rgba(255,255,255,0.03);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      white-space: nowrap;
+      pointer-events: none;
+      letter-spacing: -2px;
+    }
+    .cta-eyebrow {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 16px;
+    }
+    .cta-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(52px, 8vw, 100px);
+      line-height: 1;
+      letter-spacing: -1px;
+      margin-bottom: 20px;
+    }
+    .cta-sub {
+      font-size: 16px;
+      color: rgba(255,255,255,0.5);
+      max-width: 480px;
+      margin: 0 auto 40px;
+      line-height: 1.7;
+    }
+    .cta-btns { display: flex; gap: 14px; justify-content: center; }
+
+    /* ── STATS BAR ── */
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid #1a1a1a;
+    }
+    .stat-item {
+      padding: 48px 40px;
+      border-right: 1px solid #1a1a1a;
+      transition: background 0.3s;
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-item:hover { background: #0d0d0d; }
+    .stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 56px;
+      color: var(--red);
+      letter-spacing: -1px;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .stat-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #050505;
+      padding: 40px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid #1a1a1a;
+    }
+    footer p { font-size: 13px; color: rgba(255,255,255,0.3); }
+    .footer-links { display: flex; gap: 28px; }
+    .footer-links a {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.35);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--red); }
+
+    /* SCROLL REVEAL */
+    .reveal {
+      opacity: 0;
+      transform: translateY(36px);
+      transition: opacity 0.8s cubic-bezier(0.4,0,0.2,1), transform 0.8s cubic-bezier(0.4,0,0.2,1);
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    @media (max-width: 900px) {
+      nav { padding: 16px 20px; }
+      .nav-links { display: none; }
+      .hero-circle { width: 340px; height: 340px; }
+      .cast-left, .cast-right { display: none; }
+      .genre-pills { top: 80px; left: 20px; }
+      .hero-bottom-left { left: 20px; bottom: 36px; }
+      .hero-bottom-right { right: 20px; bottom: 36px; }
+      .powers-grid { grid-template-columns: 1fr; }
+      .villains-grid { grid-template-columns: repeat(2, 1fr); }
+      .stats-bar { grid-template-columns: repeat(2, 1fr); }
+      .powers-section, .villains-section, .cta-section { padding: 60px 20px; }
+      footer { flex-direction: column; gap: 20px; text-align: center; }
+    }
+  </style>
 </head>
 <body>
 
-<!-- Navbar -->
-<header>
+<!-- NAVBAR -->
+<nav>
+  <a href="#" class="nav-logo">The <span>Daily</span> Bugle</a>
+  <ul class="nav-links">
+    <a href="#" class="active">Top Casts</a>
+    <a href="#powers">Powers</a>
+    <a href="#villains">Villains</a>
+    <a href="#cta">Spider-Verse</a>
+  </ul>
+  <div class="nav-icons">
+    <span class="nav-icon">🔍</span>
+    <span class="nav-icon">☰</span>
+  </div>
+</nav>
 
-    <h2 class="logo">SPIDER-MAN</h2>
-
-    <nav>
-        <a href="#">Home</a>
-        <a href="#powers">Powers</a>
-        <a href="#villains">Villains</a>
-        <a href="#contact">Contact</a>
-    </nav>
-
-</header>
-
-<!-- Hero Section -->
+<!-- HERO -->
 <section class="hero">
 
-    <div class="hero-content">
+  <!-- GENRE PILLS -->
+  <div class="genre-pills">
+    <span class="pill active">Action</span>
+    <span class="pill">Sci-Fi</span>
+    <span class="pill">Adventure</span>
+  </div>
 
-        <h1>
-            FRIENDLY<br>
-            NEIGHBORHOOD<br>
-            HERO
-        </h1>
+  <!-- CAST NAMES LEFT -->
+  <div class="cast-left">
+    <div class="cast-name">TOM HOLLAND</div>
+    <div class="cast-name">TOBEY MAGUIRE</div>
+  </div>
 
-        <p>
-            Swing through the city with speed, strength,
-            and responsibility.
-        </p>
+  <!-- RED CIRCLE -->
+  <div class="hero-circle"></div>
 
-        <button id="watchBtn">Watch Trailer</button>
+  <!-- BIG TEXT -->
+  <div class="hero-bg-text">SPIDER-MAN</div>
 
-    </div>
+  <!-- SPIDERMAN IMAGE -->
+  <img class="hero-img" src="spiderman.png" alt="Spider-Man"/>
 
-    <div class="hero-image">
-        <img src="spiderman.png" alt="Spider-Man">
-    </div>
+  <!-- CAST NAMES RIGHT -->
+  <div class="cast-right">
+    <div class="cast-name">ANDREW GARFIELD</div>
+    <div class="cast-name">ZENDAYA</div>
+  </div>
 
-</section>
+  <!-- BOTTOM LEFT -->
+  <div class="hero-bottom-left">
+    <div class="hero-tagline">The Ultimate Spider-Man Story</div>
+    <div class="hero-subtitle">With great power comes great responsibility.</div>
+  </div>
 
-<!-- Powers -->
-<section class="powers" id="powers">
-
-    <h2>Super Powers</h2>
-
-    <div class="cards">
-
-        <div class="card">
-            <h3>Wall Climbing</h3>
-            <p>Move across buildings with ease.</p>
-        </div>
-
-        <div class="card">
-            <h3>Spider Sense</h3>
-            <p>Danger detection with fast reflexes.</p>
-        </div>
-
-        <div class="card">
-            <h3>Web Slinging</h3>
-            <p>Swing through the city at high speed.</p>
-        </div>
-
-    </div>
+  <!-- BOTTOM RIGHT -->
+  <div class="hero-bottom-right">
+    <a href="#" class="btn btn-red">Watch Trailer</a>
+    <a href="#powers" class="btn btn-outline">Explore</a>
+  </div>
 
 </section>
 
-<!-- Villains -->
-<section class="villains" id="villains">
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track">
+    <!-- repeated twice for seamless loop -->
+    <span class="ticker-item">SPIDER-MAN NO WAY HOME</span>
+    <span class="ticker-item">INTO THE SPIDER-VERSE</span>
+    <span class="ticker-item">THE AMAZING SPIDER-MAN</span>
+    <span class="ticker-item">SPIDER-MAN HOMECOMING</span>
+    <span class="ticker-item">FAR FROM HOME</span>
+    <span class="ticker-item">ACROSS THE SPIDER-VERSE</span>
+    <span class="ticker-item">SPIDER-MAN NO WAY HOME</span>
+    <span class="ticker-item">INTO THE SPIDER-VERSE</span>
+    <span class="ticker-item">THE AMAZING SPIDER-MAN</span>
+    <span class="ticker-item">SPIDER-MAN HOMECOMING</span>
+    <span class="ticker-item">FAR FROM HOME</span>
+    <span class="ticker-item">ACROSS THE SPIDER-VERSE</span>
+  </div>
+</div>
 
-    <h2>Legendary Villains</h2>
-
-    <div class="villain-grid">
-
-        <div class="villain-box">
-            <h3>Green Goblin</h3>
-        </div>
-
-        <div class="villain-box">
-            <h3>Venom</h3>
-        </div>
-
-        <div class="villain-box">
-            <h3>Doctor Octopus</h3>
-        </div>
-
-        <div class="villain-box">
-            <h3>Electro</h3>
-        </div>
-
+<!-- POWERS -->
+<section class="powers-section" id="powers">
+  <div class="section-eyebrow reveal">Super Powers</div>
+  <div class="section-title reveal">AMAZING <span>ABILITIES</span></div>
+  <div class="powers-grid">
+    <div class="power-card reveal">
+      <div class="power-num">01</div>
+      <div class="power-icon">🕷️</div>
+      <h3>Wall Climbing</h3>
+      <p>Microscopic hairs on hands and feet allow adhesion to any surface, scaling skyscrapers with ease.</p>
     </div>
-
+    <div class="power-card reveal" style="transition-delay:.1s">
+      <div class="power-num">02</div>
+      <div class="power-icon">⚡</div>
+      <h3>Spider Sense</h3>
+      <p>A preternatural awareness of danger — milliseconds ahead of any threat, no matter the source.</p>
+    </div>
+    <div class="power-card reveal" style="transition-delay:.2s">
+      <div class="power-num">03</div>
+      <div class="power-icon">🕸️</div>
+      <h3>Web Slinging</h3>
+      <p>Custom web-shooters fire tensile-strength silk cables, allowing rapid traversal across the city.</p>
+    </div>
+    <div class="power-card reveal" style="transition-delay:.3s">
+      <div class="power-num">04</div>
+      <div class="power-icon">💪</div>
+      <h3>Super Strength</h3>
+      <p>Enhanced musculature grants the ability to lift several tons and withstand massive physical impacts.</p>
+    </div>
+    <div class="power-card reveal" style="transition-delay:.4s">
+      <div class="power-num">05</div>
+      <div class="power-icon">🔬</div>
+      <h3>Super Intelligence</h3>
+      <p>Genius-level intellect in physics, chemistry and engineering — he built his own web-shooters at 15.</p>
+    </div>
+    <div class="power-card reveal" style="transition-delay:.5s">
+      <div class="power-num">06</div>
+      <div class="power-icon">🩹</div>
+      <h3>Rapid Healing</h3>
+      <p>Accelerated cellular regeneration allows recovery from wounds that would sideline ordinary humans.</p>
+    </div>
+  </div>
 </section>
 
-<!-- Contact -->
-<section class="contact" id="contact">
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat-item reveal">
+    <div class="stat-num">3</div>
+    <div class="stat-label">Spider-Man Actors</div>
+  </div>
+  <div class="stat-item reveal" style="transition-delay:.1s">
+    <div class="stat-num">$1.9B</div>
+    <div class="stat-label">Box Office NWH</div>
+  </div>
+  <div class="stat-item reveal" style="transition-delay:.2s">
+    <div class="stat-num">9</div>
+    <div class="stat-label">Films in Franchise</div>
+  </div>
+  <div class="stat-item reveal" style="transition-delay:.3s">
+    <div class="stat-num">60+</div>
+    <div class="stat-label">Years of Comics</div>
+  </div>
+</div>
 
-    <h2>Join The Spider-Verse</h2>
-
-    <input type="text" placeholder="Your Name">
-    <input type="email" placeholder="Your Email">
-    <button>Join Now</button>
-
+<!-- VILLAINS -->
+<section class="villains-section" id="villains">
+  <div class="villains-inner">
+    <div class="villains-header">
+      <div>
+        <div class="section-eyebrow reveal">Rogues Gallery</div>
+        <div class="section-title reveal" style="margin-bottom:0">LEGENDARY <span>VILLAINS</span></div>
+      </div>
+      <a href="#" class="btn btn-outline reveal">View All</a>
+    </div>
+    <div class="villains-grid">
+      <div class="villain-card v1 reveal">
+        <div class="villain-bg">🎃</div>
+        <div class="villain-overlay">
+          <div class="villain-name">Green Goblin</div>
+          <div class="villain-tag">Norman Osborn</div>
+        </div>
+      </div>
+      <div class="villain-card v2 reveal" style="transition-delay:.1s">
+        <div class="villain-bg">🕷️</div>
+        <div class="villain-overlay">
+          <div class="villain-name">Venom</div>
+          <div class="villain-tag">Eddie Brock</div>
+        </div>
+      </div>
+      <div class="villain-card v3 reveal" style="transition-delay:.2s">
+        <div class="villain-bg">🐙</div>
+        <div class="villain-overlay">
+          <div class="villain-name">Doctor Octopus</div>
+          <div class="villain-tag">Otto Octavius</div>
+        </div>
+      </div>
+      <div class="villain-card v4 reveal" style="transition-delay:.3s">
+        <div class="villain-bg">⚡</div>
+        <div class="villain-overlay">
+          <div class="villain-name">Electro</div>
+          <div class="villain-tag">Max Dillon</div>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 
-<script src="script.js"></script>
+<!-- CTA -->
+<section class="cta-section" id="cta">
+  <div class="cta-bg-text">SPIDER-VERSE</div>
+  <div class="cta-eyebrow reveal">Join The Universe</div>
+  <div class="cta-title reveal">ENTER THE<br/><span style="color:var(--red)">SPIDER-VERSE</span></div>
+  <p class="cta-sub reveal">Every universe. Every Spider-Man. One ultimate story. Are you ready to swing?</p>
+  <div class="cta-btns reveal">
+    <a href="#" class="btn btn-red">Join Now →</a>
+    <a href="#powers" class="btn btn-outline">Learn More</a>
+  </div>
+</section>
 
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 The Daily Bugle. Fan project — not affiliated with Marvel or Sony.</p>
+  <div class="footer-links">
+    <a href="#">Home</a>
+    <a href="#powers">Powers</a>
+    <a href="#villains">Villains</a>
+    <a href="#cta">Spider-Verse</a>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Genre pills
+  document.querySelectorAll('.pill').forEach(pill => {
+    pill.addEventListener('click', () => {
+      document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+    });
+  });
+</script>
 </body>
 </html>
-
